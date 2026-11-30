@@ -57,7 +57,6 @@ def main(filename, filenameWeights):
         mean, stdv = stats[course]
         d[course] = [0.0 if v is None else (v - mean) / stdv for v in d[course]]
     houses = ["Gryffindor", "Slytherin", "Ravenclaw", "Hufflepuff"]
-    pas = 0.1
     for ligne in range(len(d["First Name"])):
         data = [d[course][ligne] for course in courseUse]
         for house in houses:
@@ -70,7 +69,7 @@ def main(filename, filenameWeights):
 
 if __name__ == '__main__':
     if len(sys.argv) != 3:
-        print("Usage: python describe.py <filename>")
+        print("Usage: python logreg_predict.py <filename_data> <filename_weights>")
         sys.exit(1)
     main( sys.argv[1], sys.argv[2])
 

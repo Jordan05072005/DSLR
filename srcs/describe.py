@@ -20,13 +20,34 @@ def parser(filename):
     return d
 
 def std(arr):
+    return variance(arr) ** 0.5
+
+def variance(arr):
     n = len(arr)
     mean = sum(arr) / n
-    total = 0
-    for x in arr:
-        total += (x - mean) ** 2
-    return (total / (n - 1)) ** 0.5
+    return sum(((i - mean) ** 2) / n for i in arr)
 
+def median(arr):
+    s = sorted(arr)
+    n = len(s)
+    milieu = n // 2
+    if n % 2 == 1:
+        return s[milieu]
+    return (s[milieu - 1] + s[milieu]) / 2
+
+def mini(arr):
+    min = arr[0]
+    for value in arr:
+        if value < min:
+            min = value
+    return min
+
+def maxi(arr):
+    max = arr[0]
+    for value in arr:
+        if value > max:
+            max = value
+    return max
 
 def percentile(arr, p):
     s = sorted(arr)
@@ -46,16 +67,18 @@ def describe(d):
          {"name": "Count", "func": lambda arr: len(arr)},
          {"name": "Mean", "func": lambda arr: sum(arr) / len(arr)},
          {"name": "Std", "func": std },
-         {"name": "Min", "func": lambda arr: min(arr)},
+         {"name": "Min", "func": lambda arr: mini(arr)},
          {"name": "25", "func": lambda arr: percentile(arr, 25)},
         {"name": "50", "func": lambda arr: percentile(arr, 50)},
         {"name": "75", "func": lambda arr: percentile(arr, 75)},
-        {"name": "Max", "func": lambda arr: max(arr)}
+        {"name": "Max", "func": lambda arr: maxi(arr)},
+        {"name": "Variance", "func": variance},
+        {"name": "Median", "func": median}
     ]
     numeric = {}
     for key, values in d.items():
         floats = to_float(values)
-        if len(floats) > 0 and len(floats) == len([v for v in values if v != '']):
+        if len(floats) > 0 and len(floats) == len([v for v in values if v is not None]):
             numeric[key] = floats
 
     header = "".join(f"{key[:13]:>15}" for key in numeric)
