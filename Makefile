@@ -45,6 +45,10 @@ predict:
 	@test -f $(RESSOURCES)/weights.txt || (echo "weights.txt absent : lancez d'abord 'make train'" && exit 1)
 	cd $(SRCS) && $(PYTHON) logreg_predict.py $(TEST) $(WEIGHTS)
 
+inputPredict:
+	@test -f $(RESSOURCES)/weights.txt || (echo "weights.txt absent : lancez d'abord 'make train'" && exit 1)
+	cd $(SRCS) && $(PYTHON) input_predict.py $(WEIGHTS)
+
 clean:
 	rm -f $(SRCS)/*.png *.png $(RESSOURCES)/*.png
 	rm -f $(RESSOURCES)/weights.txt $(RESSOURCES)/houses.csv

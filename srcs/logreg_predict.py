@@ -45,7 +45,6 @@ def test(filename, filenameSolu):
                 if l != s:
                     print(f"Mismatch at line {i + 2}: predicted '{l}', expected '{s}'")
                     err+=1
-    print(total, err)
     print("Pourcentage de réussite", (total - err) * 100 / total)
 
 def main(filename, filenameWeights):
